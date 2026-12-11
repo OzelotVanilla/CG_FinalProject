@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must match the existing Worker in the Cloudflare dashboard
+  "name": "piano-websocket-demo",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-08",
+  // Files in ./public are served directly; requests that match no file fall through to src/index.js
+  "assets": {
+    "directory": "./public"
+  },
+  // Domains, mirrored from the dashboard so deploys don't drop them:
+  //   piano-websocket-demo.eiseiko.workers.dev
+  "workers_dev": true,
+  //   piano.eiseidev.com
+  "routes": [
+    { "pattern": "piano.eiseidev.com", "custom_domain": true }
+  ],
+  // Mirrors the dashboard: Workers Logs on, Traces off
+  "observability": {
+    "logs": { "enabled": true },
+    "traces": { "enabled": false }
+  }
+}
